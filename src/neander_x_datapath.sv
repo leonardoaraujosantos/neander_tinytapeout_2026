@@ -334,7 +334,7 @@ module neander_datapath (
     input  logic       mul_to_y,  // Load Y with high word of multiplication result
     // B Register Extension signals
     input  logic       b_load,    // Load B register
-    input  logic       b_inc,     // Increment B register
+    input  logic       b_inc,     // Increment B register (INB)
     input  logic       b_dec,     // Decrement B register (DEB)
     input  logic       b_to_ac,   // Transfer B to AC (TBA)
     input  logic       b_from_temp, // Load B from swap temp (for SWPB)
@@ -510,8 +510,8 @@ module neander_datapath (
         .data_in(b_in), .b_value(b)
     );
 
-    // B register input mux: select between mem_data_in (LDB/LDBI), AC (TAB), or swap_temp (SWPB)
-    // Priority: b_from_temp > TAB (0x1C) > LDB/LDBI
+    // B register input mux: select between AC (TAB), swap_temp (SWPB), or mem_data_in
+    // Priority: b_from_temp > TAB > LDB/LDBI
     assign b_in = b_from_temp ? swap_temp :
                   (opcode == 4'h1 && sub_opcode == 4'hC) ? ac : mem_data_in;
 
@@ -571,7 +571,7 @@ module neander_datapath (
         .data_in(rdm[7:0]), .value(ri)
     );
 
-    // ALU B input MUX: select between mem_data_in (000), constant 1 (001) for INC/DEC, X (010) for MUL/ADDX, Y (011) for ADDY, B (100) for ADDB/SUBB
+    // ALU B input MUX: select between mem_data_in (000), constant 1 (001) for INC/DEC, X (010) for MUL/ADDX, Y (011) for ADDY, B (100) for ADDB
     always_comb begin
         case (alu_b_sel)
             3'b000:  alu_b_in = mem_data_in;  // Default: memory data (16-bit)

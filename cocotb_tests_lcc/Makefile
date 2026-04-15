@@ -16,9 +16,7 @@ VERILOG_SOURCES += $(PWD)/../src/spi_memory_controller.sv
 VERILOG_SOURCES += $(PWD)/../src/spi_sram_model.sv
 # Interconnect hub modules
 VERILOG_SOURCES += $(PWD)/../src/debug_rom.sv
-VERILOG_SOURCES += $(PWD)/../src/pwm.sv
 VERILOG_SOURCES += $(PWD)/../src/timer.sv
-VERILOG_SOURCES += $(PWD)/../src/irq_ctrl.sv
 VERILOG_SOURCES += $(PWD)/../src/spi_periph.sv
 VERILOG_SOURCES += $(PWD)/../src/interconnect_hub.sv
 # Testbench wrapper (uses interconnect hub)

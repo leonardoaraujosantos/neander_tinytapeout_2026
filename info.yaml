@@ -8,7 +8,7 @@ project:
   clock_hz:     10000000       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "3x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  tiles: "2x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
   top_module:  "tt_um_cpu_leonardoaraujosantos"
@@ -26,9 +26,7 @@ project:
     - "spi_memory_controller.sv"
     # Interconnect hub modules
     - "debug_rom.sv"
-    - "pwm.sv"
     - "timer.sv"
-    - "irq_ctrl.sv"
     - "spi_periph.sv"
     - "interconnect_hub.sv"
     - "project.sv"
@@ -38,7 +36,7 @@ project:
 pinout:
   # Inputs - Boot mode and external inputs
   ui[0]: "BOOT_SEL"
-  ui[1]: "IRQ_IN"
+  ui[1]: ""
   ui[2]: "EXT_IN0"
   ui[3]: "EXT_IN1"
   ui[4]: ""
@@ -46,8 +44,8 @@ pinout:
   ui[6]: ""
   ui[7]: ""
 
-  # Outputs - PWM, Timer, External outputs, SPI chip selects
-  uo[0]: "PWM_OUT"
+  # Outputs - Timer, External outputs, SPI chip selects
+  uo[0]: ""
   uo[1]: "EXT_OUT0"
   uo[2]: "EXT_OUT1"
   uo[3]: "TIMER_OUT"

@@ -4,7 +4,7 @@
  *
  * Neander-X CPU for TinyTapeout with Interconnect Hub
  * 16-bit educational processor with 64KB address space via SPI SRAM/Flash
- * Includes PWM, Timer, IRQ controller, and SPI peripheral engine
+ * Includes Timer and SPI peripheral engine
  */
 
 `default_nettype none
@@ -24,12 +24,12 @@ module tt_um_cpu_leonardoaraujosantos (
   // Pin Mapping (per INTERCONNECT_SPEC.md Section 10)
   // ============================================================================
   // ui_in[0] = BOOT_SEL   - Boot mode selection (0=SPI RAM, 1=Debug ROM)
-  // ui_in[1] = IRQ_IN     - External interrupt input
+  // ui_in[1] = spare      - Spare input
   // ui_in[2] = EXT_IN0    - External input 0
   // ui_in[3] = EXT_IN1    - External input 1
   // ui_in[7:4] = spare    - Spare inputs for debug/straps
   //
-  // uo_out[0] = PWM_OUT   - PWM output
+  // uo_out[0] = spare     - Spare output (PWM removed)
   // uo_out[1] = EXT_OUT0  - External output 0
   // uo_out[2] = EXT_OUT1  - External output 1
   // uo_out[3] = TIMER_OUT - Timer output
@@ -55,7 +55,6 @@ module tt_um_cpu_leonardoaraujosantos (
   // Input Signal Mapping
   // ============================================================================
   wire        boot_sel = ui_in[0];
-  wire        irq_in   = ui_in[1];
   wire [1:0]  ext_in   = ui_in[3:2];
 
   // SPI MISO from bidirectional IO
@@ -87,7 +86,6 @@ module tt_um_cpu_leonardoaraujosantos (
   wire [15:0] dbg_x;
   wire [15:0] dbg_y;
   wire [15:0] dbg_fp;
-  wire [15:0] dbg_b;
 
   // ============================================================================
   // Interconnect Hub <-> SPI Memory Controller Interface
@@ -118,7 +116,6 @@ module tt_um_cpu_leonardoaraujosantos (
   // ============================================================================
   // Peripheral Outputs
   // ============================================================================
-  wire        pwm_out;
   wire        timer_out;
   wire [1:0]  ext_out;
 
@@ -151,8 +148,7 @@ module tt_um_cpu_leonardoaraujosantos (
     .dbg_sp(dbg_sp),
     .dbg_x(dbg_x),
     .dbg_y(dbg_y),
-    .dbg_fp(dbg_fp),
-    .dbg_b(dbg_b)
+    .dbg_fp(dbg_fp)
   );
 
   // ============================================================================
@@ -197,18 +193,12 @@ module tt_um_cpu_leonardoaraujosantos (
     .spi_periph_cs_n(spi_periph_cs_n),
     .spi_periph_busy(spi_periph_busy),
 
-    // PWM output
-    .pwm_out(pwm_out),
-
     // Timer output
     .timer_out(timer_out),
 
     // External I/O
     .ext_in(ext_in),
-    .ext_out(ext_out),
-
-    // IRQ input
-    .irq_in(irq_in)
+    .ext_out(ext_out)
   );
 
   // ============================================================================
@@ -250,10 +240,10 @@ module tt_um_cpu_leonardoaraujosantos (
   // Output Pin Assignments
   // ============================================================================
   // Dedicated outputs (uo_out)
-  assign uo_out[0] = pwm_out;              // PWM output
+  assign uo_out[0] = 1'b0;                 // Spare (PWM removed)
   assign uo_out[1] = ext_out[0];           // EXT_OUT0
   assign uo_out[2] = ext_out[1];           // EXT_OUT1
-  assign uo_out[3] = timer_out;            // Timer output
+  assign uo_out[3] = timer_out;             // Timer output
   assign uo_out[4] = spi_periph_cs_n[2];   // CS_UART (from spi_periph, index 2)
   assign uo_out[5] = spi_periph_cs_n[3];   // CS_ETH  (from spi_periph, index 3)
   assign uo_out[6] = spi_periph_cs_n[1];   // CS_DAC  (from spi_periph, index 1)
@@ -276,7 +266,7 @@ module tt_um_cpu_leonardoaraujosantos (
   // ============================================================================
   // Unused signals
   // ============================================================================
-  wire _unused = &{ena, ui_in[7:4], uio_in[7:3], uio_in[1:0],
-                   dbg_ac, dbg_ri, dbg_sp, dbg_x, dbg_y, dbg_fp, dbg_b, dbg_pc, 1'b0};
+  wire _unused = &{ena, ui_in[7:4], ui_in[1], uio_in[7:3], uio_in[1:0],
+                   dbg_ac, dbg_ri, dbg_sp, dbg_x, dbg_y, dbg_fp, dbg_pc, 1'b0};
 
 endmodule

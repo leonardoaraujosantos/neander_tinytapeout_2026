@@ -60,7 +60,7 @@ module cpu_top (
     logic       mul_to_y;        // Load Y with MUL high byte
     // B Register Extension signals
     logic       b_load;          // Load B register
-    logic       b_inc;           // Increment B register
+    logic       b_inc;           // Increment B register (INB)
     logic       b_dec;           // Decrement B register (DEB)
     logic       b_to_ac;         // Transfer B to AC (TBA)
     logic       b_from_temp;     // Load B from swap temp (for SWPB)
