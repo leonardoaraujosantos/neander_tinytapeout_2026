@@ -341,7 +341,6 @@ class NeanderTestbench:
         # Initialize signals for interconnect wrapper
         self.dut.reset.value = 1
         self.dut.boot_sel.value = 0      # Boot from SPI RAM (not Debug ROM)
-        self.dut.irq_in.value = 0        # No external IRQ
         self.dut.ext_in.value = 0        # External inputs
         self.dut.mem_load_en.value = 0
         self.dut.mem_load_addr.value = 0

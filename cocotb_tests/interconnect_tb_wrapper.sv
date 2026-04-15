@@ -11,7 +11,6 @@ module interconnect_tb_wrapper (
 
     // Boot mode and control
     input  logic        boot_sel,           // Boot mode selection (0=SPI RAM, 1=Debug ROM)
-    input  logic        irq_in,             // External IRQ input
     input  logic [1:0]  ext_in,             // External inputs (EXT_IN0, EXT_IN1)
 
     // Memory load interface (for cocotb to load programs)
@@ -26,10 +25,11 @@ module interconnect_tb_wrapper (
     output logic [15:0] dbg_sp,
     output logic [15:0] dbg_x,
     output logic [15:0] dbg_y,
+    output logic [15:0] dbg_b,
     output logic [15:0] dbg_fp,
 
     // Peripheral outputs
-    output logic        pwm_out,
+    output logic        timer_out,
     output logic [1:0]  ext_out,
 
     // I/O interface outputs
@@ -142,10 +142,10 @@ module interconnect_tb_wrapper (
     // ============================================================================
     // Peripheral Outputs
     // ============================================================================
-    logic        pwm_out_int;
+    logic        timer_out_int;
     logic [1:0]  ext_out_int;
 
-    assign pwm_out = pwm_out_int;
+    assign timer_out = timer_out_int;
     assign ext_out = ext_out_int;
 
     // ============================================================================
@@ -177,6 +177,7 @@ module interconnect_tb_wrapper (
         .dbg_sp(dbg_sp),
         .dbg_x(dbg_x),
         .dbg_y(dbg_y),
+        .dbg_b(dbg_b),
         .dbg_fp(dbg_fp)
     );
 
@@ -222,15 +223,12 @@ module interconnect_tb_wrapper (
         .spi_periph_cs_n(spi_periph_cs_n_int),
         .spi_periph_busy(spi_periph_busy_int),
 
-        // PWM output
-        .pwm_out(pwm_out_int),
+        // Timer output
+        .timer_out(timer_out_int),
 
         // External I/O
         .ext_in(ext_in),
-        .ext_out(ext_out_int),
-
-        // IRQ input
-        .irq_in(irq_in)
+        .ext_out(ext_out_int)
     );
 
     // ============================================================================
